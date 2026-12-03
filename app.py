@@ -17,6 +17,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBRegressor
+from features import add_engineered_features, get_feature_columns, PROTECTED_COLS, score_to_risk_band
+from coach import generate_study_plan
 
 st.set_page_config(
     page_title="AI Student Performance Predictor",
