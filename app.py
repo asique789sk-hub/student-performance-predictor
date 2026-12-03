@@ -18,9 +18,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBRegressor
 
-from src.features import add_engineered_features, get_feature_columns, PROTECTED_COLS, score_to_risk_band
-from src.coach import generate_study_plan
-
 st.set_page_config(
     page_title="AI Student Performance Predictor",
     page_icon="🎓",
@@ -31,7 +28,6 @@ st.set_page_config(
 @st.cache_resource(show_spinner="Training explainable AI models (XGBoost + SHAP)...")
 def load_and_train_models():
     """Load dataset, benchmark 3 models, fit XGBoost + SHAP explainer, and run fairness audit."""
-    df = pd.read_csv("data/student_performance.csv")
     df_feat = add_engineered_features(df)
 
     num_cols, cat_cols = get_feature_columns(include_protected=False)
